@@ -10,8 +10,8 @@ public class Register {
     protected String email;
     protected String password;
     protected String name;
-    protected String dob, roll_no;
-    public static final String FILE_NAME = "student_details.txt";
+    protected String dob, roll_no, department;
+    protected static final String FILE_NAME = "student_details.txt";
 
     public void registration(Scanner scanner){
         String emailRegex = "^[a-z0-9._%+-]+@kongu.edu$";
@@ -26,6 +26,8 @@ public class Register {
         email = scanner.nextLine();
         System.out.print("Enter DOB (DD-MM-YYYY): ");
         dob = scanner.nextLine();
+        System.out.print("Enter Department: ");
+        department = scanner.nextLine();
         System.out.print("Enter Password: ");
         password = scanner.nextLine();
         boolean isEmailValid = Pattern.matches(emailRegex, email);
@@ -76,7 +78,7 @@ public class Register {
             super(message);
         }
     }
-    public static void validateName(String name) throws NameAlreadyExistsException, IOException {
+    public void validateName(String name) throws NameAlreadyExistsException, IOException {
         File file = new File(FILE_NAME);
         if (!file.exists()) {
             file.createNewFile();
@@ -93,7 +95,7 @@ public class Register {
     }
     public void saveDetails() throws IOException {
          BufferedWriter writer = new BufferedWriter(new FileWriter(FILE_NAME, true));
-        writer.write(name + "|" + email + "|" + dob + "|" + roll_no + "|" + password + "\n");
+        writer.write(name + "|" + email + "|" + dob + "|" + roll_no + "|" + department + "|"  + password + "\n");
         writer.close();
     }
     public static boolean validateDob(String dob){
@@ -113,7 +115,7 @@ public class Register {
             super(message);
         }
     }
-    public static void validateRollNumber(String roll_no) throws RollNumberAlreadyExistsException, IOException {
+    public void validateRollNumber(String roll_no) throws RollNumberAlreadyExistsException, IOException {
         File file = new File(FILE_NAME);
         if (!file.exists()) {
             file.createNewFile();
@@ -121,7 +123,7 @@ public class Register {
         List<String> records = Files.readAllLines(file.toPath());
         for (String record : records) {
             String[] details = record.split("\\|", -1);
-                if (details.length == 8 &&details[5].trim().equalsIgnoreCase(roll_no)) {
+                if (details.length >= 6 &&details[3].trim().equalsIgnoreCase(roll_no)) {
                     throw new RollNumberAlreadyExistsException("Roll number is already registered!");
                 }
         }

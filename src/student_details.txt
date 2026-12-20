@@ -1,2 +1,2 @@
-hari|hariprasathg.25cse@kongu.edu|12-12-2007|25CSR086|h1R9p18@js
-Gowtham|gowtham.25cse@kongu.edu|12-12-2007|25CSR079|h1r9p18@S
+Hari|hari@kongu.edu|12-12-2007|25CSR086||CSE|h1R9p18223@d
+Harish|harish@kongu.edu|12-12-2007|25CSR087|CSE|h1R9p18@1234

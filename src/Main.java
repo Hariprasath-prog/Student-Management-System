@@ -46,6 +46,8 @@ public class Main {
                         System.out.println("====================================================================");
                         System.out.println("                     Student Details");
                         System.out.println("====================================================================");
+                        Student student = new Student();
+                        student.studentDetails(scanner);
                         break;
                 case 4:
                         running = false;
